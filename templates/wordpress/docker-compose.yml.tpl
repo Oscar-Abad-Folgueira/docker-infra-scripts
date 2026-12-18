@@ -2,7 +2,6 @@ services:
   db:
     image: mysql:8.4
     container_name: __PROJECT___db
-    command: --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_DATABASE: __PROJECT__
       MYSQL_USER: __PROJECT__

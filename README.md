@@ -1,8 +1,30 @@
-# docker-infra-scripts
+# Entornos de desarrollo con Docker
 
-Scripts para crear y operar infraestructuras Docker por tipo de proyecto.
+Uso este conjunto de scripts para generar la configuración de Docker Compose de un proyecto y controlar sus servicios desde Make.
 
-Tipos soportados:
+## Probar WordPress con MySQL
+
+Necesitas Git, Bash, Make y Docker con Compose v2. Elige un directorio de destino nuevo, sin espacios en el nombre. El generador escribe la configuración en ese directorio y puede sobrescribir archivos existentes.
+
+```bash
+git clone https://github.com/Oscar-Abad-Folgueira/docker-infra-scripts.git
+cd docker-infra-scripts
+make create STACK=wordpress TARGET=../demo WEB_PORT=8088 DB_PORT=33088 ADMINER_PORT=8089
+```
+
+Revisa el archivo `../demo/docker-compose.yml` antes de iniciar los servicios. Las plantillas son para desarrollo local y usan valores de ejemplo. Limita los puertos a tu equipo si trabajas en una red compartida.
+
+```bash
+make up TARGET=../demo
+make ps TARGET=../demo
+```
+
+Abre [WordPress](http://localhost:8088) cuando MySQL haya terminado de arrancar. Si tarda, puedes consultar el registro con `make logs TARGET=../demo SERVICE=db`. Sal con Ctrl+C.
+
+Para detener el entorno conservando los volúmenes de datos, ejecuta `make down TARGET=../demo`.
+
+## Otras plantillas
+
 - `wordpress`, `drupal`, `october`, `magento`, `prestashop`
 - `laravel`, `node`, `nextjs`, `strapi`, `nestjs`
 - `python-fastapi`, `django`
@@ -10,45 +32,4 @@ Tipos soportados:
 - `postgres`, `mysql`, `mariadb`, `redis`, `mongodb`
 - `phpmyadmin`, `adminer`, `nginx`, `apache-php`
 
-## Flujo rápido
-
-```bash
-cd /Users/oscarabad/Docker/prueba1
-code .
-git clone https://github.com/Oscar-Abad-Folgueira/docker-infra-scripts.git
-cd docker-infra-scripts
-```
-
-Crear infraestructura (ejemplos):
-
-```bash
-make create STACK=wordpress     TARGET=/Users/oscarabad/Docker/prueba1 WEB_PORT=8088 DB_PORT=33088
-make create STACK=laravel       TARGET=/Users/oscarabad/Docker/prueba1 WEB_PORT=8088 DB_PORT=54388
-make create STACK=nextjs        TARGET=/Users/oscarabad/Docker/prueba1 APP_PORT=3008
-make create STACK=strapi        TARGET=/Users/oscarabad/Docker/prueba1 APP_PORT=1338 DB_PORT=54388
-make create STACK=postgres      TARGET=/Users/oscarabad/Docker/prueba1 DB_PORT=54388
-make create STACK=mysql         TARGET=/Users/oscarabad/Docker/prueba1 DB_PORT=33088
-make create STACK=redis         TARGET=/Users/oscarabad/Docker/prueba1 DB_PORT=63790
-make create STACK=mongodb       TARGET=/Users/oscarabad/Docker/prueba1 DB_PORT=27018
-make create STACK=python-fastapi TARGET=/Users/oscarabad/Docker/prueba1 APP_PORT=8008
-make create STACK=django        TARGET=/Users/oscarabad/Docker/prueba1 APP_PORT=8008
-```
-
-Operación:
-
-```bash
-make up TARGET=/Users/oscarabad/Docker/prueba1
-make ps TARGET=/Users/oscarabad/Docker/prueba1
-make logs TARGET=/Users/oscarabad/Docker/prueba1 SERVICE=app
-make down TARGET=/Users/oscarabad/Docker/prueba1
-```
-
-Bootstrap opcional:
-
-```bash
-make bootstrap-laravel TARGET=/Users/oscarabad/Docker/prueba1
-make nextjs-bootstrap TARGET=/Users/oscarabad/Docker/prueba1
-make strapi-bootstrap TARGET=/Users/oscarabad/Docker/prueba1
-```
-
-Resumen completo de scripts: `SCRIPTS_TABLE.md`.
+Cambia el valor de `STACK` y utiliza una carpeta distinta para cada entorno. Consulta la [tabla de comandos](SCRIPTS_TABLE.md) para ver cómo preparar proyectos, consultar registros y hacer copias de seguridad.
